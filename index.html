@@ -3093,7 +3093,8 @@ function draw(ctx, width, height, time, duration = 10) {
             'geometric', 'glow', 'light', 'energy', 'network', 'data', 'science', 'innovation', 'business', 'corporate', 'presentation', 'backdrop', 'wallpaper', 'screen',
             'display', 'dynamic', 'smooth', 'clean', 'minimal', 'elegant', 'creative', 'design', 'pattern', 'lines', 'waves', 'particles', 'neon', 'dark', 'vibrant',
             'cinematic', 'broadcast', 'overlay', 'visual effects', 'vj loop', 'event', 'stage', 'concept', 'copy space', 'banner', 'header', 'website', 'intro',
-            'title background', 'social media', 'video background', 'digital art', 'render', 'flow', 'motion', 'curve', 'circle', 'grid', 'connection', 'cyber'];
+            'title background', 'social media', 'video background', 'digital art', 'render', 'flow', 'motion', 'curve', 'circle', 'grid', 'connection', 'cyber',
+            'interface', 'rotating', 'pulse', 'gradient', 'bokeh', 'sparkle', 'speed', 'future', 'artificial intelligence', 'cloud', 'security', 'communication'];
 
         function updateAiPromptAndSeo() {
             const val = (id, d) => ((document.getElementById(id) || {}).value || d).trim();
@@ -3103,33 +3104,152 @@ function draw(ctx, width, height, time, duration = 10) {
             const dur = Math.min(15, Math.max(5, parseInt(val('prompt-duration', '10'), 10) || 10));
             const layout = val('prompt-layout', 'CENTERED');
             const complexity = val('prompt-complexity', 'HIGH');
+            const platName = PLATFORM_LABEL[PROFILE.platform];
 
-            const prompt = `You are a Principal Motion Graphics Engineer specializing in deterministic JavaScript Canvas 2D animations for Motion Studio.
+            const prompt = `You are a Principal Motion Graphics Engineer, Procedural Animation Designer, and Commercial Microstock Technical Director specializing in broadcast-grade JavaScript Canvas 2D animations for Adobe Stock, Shutterstock, and Pond5.
 
-PROJECT BRIEF:
+Your mission is to engineer a visually art-directed, commercially valuable, 100% deterministic procedural animation that runs natively inside Motion Studio without errors, jitter, or compression artifacts.
+
+The animation must look like a professionally art-directed stock motion asset—NOT a generic coding demonstration, unfinished prototype, simple screensaver, or repetitive HUD template.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROJECT BRIEF — USER CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 VIDEO_MODEL: ${model}
 VIDEO_VERSION: ${version}
 CATEGORY: ${category}
 COMPOSITION_LAYOUT: ${layout}
 VISUAL_COMPLEXITY: ${complexity}
 LOOP_DURATION_SECONDS: ${dur}
+TARGET_PLATFORM: ${platName}
+OUTPUT_LIMIT: Full HD 1080p maximum (1920×1080, 1080×1920, or 1080×1080), ${Math.min(30, parseInt(val('set-fps', '30'), 10) || 30)} FPS
 
-ENGINE CONTRACT:
-1. Entry signature: function draw(ctx, width, height, time, duration = ${dur})
-2. Pure HTML5 Canvas 2D API only. Zero DOM, external libraries, Math.random(), Date.now(), or ctx.shadowBlur.
-3. Smart Visual Controls at top inside draw():
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. CREATIVE DIRECTION & VISUAL HIERARCHY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Before writing code, think like a Motion Designer first and a Programmer second:
+- Hero Subject Recognition: The primary concept must be unmistakable on Frame 0 and readable even at thumbnail scale.
+- 3-Layer Depth Architecture:
+  * Layer 1 (Background): Multi-stop atmospheric gradient, soft radial lighting, or subtle architectural coordinate lines that preserve foreground contrast (unless in Green Screen mode).
+  * Layer 2 (Midground): Purposeful kinetic structures (data splines, trajectories, waveforms, or mechanical linkages) that support the story without clutter.
+  * Layer 3 (Foreground Hero): Crisp, high-contrast focal centerpiece with clear silhouette, intentional proportions, and smooth primary/secondary motion hierarchy.
+- Layout & Safe Margins: Follow COMPOSITION_LAYOUT strictly (keep the designated copy-space side clean and unobstructed). Keep critical focal elements inside an 8–10% safe margin from canvas edges.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. ADVANCED MOTION INTELLIGENCE & ANTI-TEMPLATE ENGINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Visual Design Diversity: Choose a visual construction method specifically suited to VIDEO_MODEL (e.g., procedural object illustration, mechanical linkage animation, geometric transformation, directional flow/trajectory mapping, layered environmental composition, data-driven curve visualization, optical perspective movement, or iconic silhouette animation). Do NOT automatically default to centered glowing circles, orbital rings, HUD reticles, or generic particle fields across unrelated concepts.
+- Concept-Specific Motion: Derive movement from the actual physical, digital, mechanical, or conceptual behavior of VIDEO_MODEL:
+  * Navigation: route progression, position tracking, directional movement, map-relative motion.
+  * AI / Biometric Recognition: scanning progression, detection frames, ridge/feature verification.
+  * Finance / Cloud: transaction/data flow, progression curves, node synchronization.
+  * Cybersecurity / Camera: locking mechanisms, encryption flow, aperture/focus mechanics.
+- Anti-Template Rule: Do not reuse an identical visual layout across unrelated subjects. The animation must remain clearly recognizable even if all decorative particles, background grids, and glow effects are removed.
+- Motion Hierarchy: Coordinate Primary Motion (core subject action), Secondary Motion (supporting details), and Tertiary Motion (subtle atmosphere) using smooth easing and periodic curves rather than chaotic simultaneous oscillation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. MOTION STUDIO ENGINE & PARSER CONTRACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+A. Entry Signature & Environment:
+   function draw(ctx, width, height, time, duration = ${dur})
+   - Replace default duration with LOOP_DURATION_SECONDS when appropriate.
+   - Pure HTML5 Canvas 2D API only. Zero HTML, DOM, external libraries, network calls, console.log, or frame-history state.
+B. Smart Visual Controls (Place at the very top INSIDE draw(), each on one single line, with no comments between lines):
    const primaryColor = '#38bdf8'; // @color Primary Accent
    const secondaryColor = '#f59e0b'; // @color Secondary Accent
    const bgColor = '#05070a'; // @color Background Tone
    const cycleSpeed = 1; // @range 1 4 1 Cycle Speed
-4. Seamless Loop:
-   const normTime = (((time % duration) + duration) % duration) / duration;
-   const theta = normTime * Math.PI * 2;
-   Frame 0 and time = duration must be pixel-identical, with full visual composition already visible at Frame 0.
+   const elementScale = 1.0; // @range 0.6 1.5 0.05 Element Scale
+   const lineThickness = 1.0; // @range 0.5 2.0 0.1 Stroke Weight
+   const visualIntensity = 1.0; // @range 0.5 1.5 0.1 Visual Intensity
+   - Adapt default hex colors to VIDEO_VERSION (must be exact 6-digit '#RRGGBB'; never use rgb(), rgba(), hsl(), or shorthand hex).
+   - Ensure all numeric defaults, mins, maxes, and steps have leading zeros (e.g., 0.5, never .5).
+   - Every control must actively affect the rendered animation.
+   - Top-level constants declared OUTSIDE draw() must NEVER reference variables declared inside draw() (prevents ReferenceError).
 
-DELIVERABLE FORMAT:
-PART 1 — JAVASCRIPT CODE (\`\`\`javascript code block)
-PART 2 — COMMERCIAL STOCK METADATA (Commercial Title 50-70 chars + 45 comma-separated English SEO Keywords)`;
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. DETERMINISTIC SEAMLESS LOOP & SPEED CONSISTENCY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Strictly FORBIDDEN: Math.random(), Date.now(), performance.now(), unseeded randomness, or frame-to-frame state mutation. Derive all procedural distributions deterministically (e.g., golden-angle \`i * 2.399963229728653\` or prime modulo \`((i * 137.508) % 100) / 100\`).
+- Normalize time strictly using:
+  const normTime = (((time % duration) + duration) % duration) / duration;
+  const theta = normTime * Math.PI * 2;
+  const speedInt = Math.max(1, Math.round(cycleSpeed));
+- Concept-Appropriate Periodic Math: Derive all animation directly from \`normTime\` and \`theta\`. Select the most natural periodic mathematical technique for each motion—sinusoidal harmonics (\`Math.sin(theta * speedInt)\`), linear modulo wrapping (\`((normTime * speedInt + phase) % 1)\`), ping-pong triangle waves (\`1 - Math.abs(((normTime * speedInt * 2) % 2) - 1)\`), or periodic easing—using exact integer cycle counts so Frame 0 and \`time = duration\` are pixel-identical at every speed setting.
+- Natural Speed Scaling: \`cycleSpeed\` must actively govern primary cyclic actions and relevant secondary kinetic accents without distorting static composition or indiscriminately over-accelerating slow structural/macro progressions.
+- Microstock QC Thresholds (Zero Empty Frames & Zero Strobing): Frame 0 (\`time = 0\`) and mid-loop MUST already display the complete scene with clear foreground/background luminance contrast (never fade in from blank/black/white and never fade out at the end). Keep motion smooth without abrupt luminance flashes, strobing, or jitter.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. FULL HD (1080p) RESPONSIVE CANVAS ENGINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Resolution Independence: Compute:
+  const minDim = Math.min(width, height);
+  const scale = minDim / 1080;
+  const isPortrait = height > width;
+- Scale all positions, sizes, radii, spacing, and stroke weights proportionally from \`width\`, \`height\`, \`minDim\`, and \`scale\`.
+- Portrait Adaptation: Reorganize layout proportions intelligently for vertical (\`9:16\`) canvases rather than cropping the landscape (\`16:9\`) design.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. GREEN SCREEN / CHROMA KEY MODE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ONLY if VIDEO_VERSION specifies GREEN SCREEN, CHROMA KEY, or GREEN SCREEN OVERLAY:
+- Set default \`bgColor = '#00ff00'\` and fill the entire canvas uniformly with \`bgColor\` (zero gradients, shadows, textures, or background particles).
+- Render ALL foreground elements at \`ctx.globalAlpha = 1\` with crisp, solid edges and zero semi-transparent glow or green spill.
+- Map \`visualIntensity\` to solid highlight stroke thickness or geometric accent scale—NEVER to \`globalAlpha\`.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. RENDERING EFFICIENCY & PERFORMANCE BUDGET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Treat 1080p 30FPS as a strict rendering efficiency target rather than an untested hardware guarantee:
+- Precompute static lookup arrays, coordinates, and trigonometric constants OUTSIDE draw().
+- Avoid per-frame array/object allocations (\`new Array()\`, \`.map()\`, \`.filter()\`, spread operators), redundant gradient recreations inside loops, excessive overlapping transparency, and nested per-pixel loops.
+- NEVER use \`ctx.shadowBlur\` (simulate glow via layered strokes or controlled radial gradients).
+- Maintain visual quality through composition, silhouette, contrast, and motion design rather than brute-force element counts.
+- Wrap context mutations with \`ctx.save()\` / \`ctx.restore()\` to prevent Canvas state leakage.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. ANTI-BANDING & H.264 COMPRESSION SAFETY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Use smooth multi-stop gradients, intentional stroke weights, \`ctx.lineCap = 'round'; ctx.lineJoin = 'round';\`, and clear foreground/background separation.
+- Strictly avoid 1px pixel dust, chaotic tiny confetti, moiré-inducing ultra-thin grids, or rapid flashing highlights that trigger H.264 macroblocking at 1080p.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8B. PLATFORM REJECTION GUARD (${platName})
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Reviewers reject clips for unintentional shaking, empty black/white frames, compression artifacts and audio issues. Therefore:
+- The scene must be fully composed with strong contrast on Frame 0 AND at the 5-second mark (Adobe Stock builds its preview thumbnail from about 5 seconds into the clip). Never leave excessive black or blank frames at the head or tail.
+- Every frame must be a pure function of time with smooth periodic motion and integer cycle counts: no stepped/jerky movement, no duplicated or skipped-frame look, no frame blending, no timing jitter.
+- Stay calm enough to survive H.264 at 24 and 30 FPS: avoid 1px lines, dense noise, thin moiré grids, and brightness flicker faster than about 3 Hz.
+- No text, logos, watermarks, brand marks, or trademarked symbols; keep any UI-like elements generic and abstract.
+- Keep colors Rec.709-safe: avoid large fully-clipped neon areas and large pure-white areas.
+- The clip will be exported between 5 and 15 seconds (10–15 seconds is ideal); design for LOOP_DURATION_SECONDS above.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. FINAL PRE-OUTPUT VALIDATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Before delivering, silently inspect and fix any defects in:
+- Immediate hero subject recognition, concept-specific motion, and non-generic visual structure.
+- Syntax validity, variable scoping, and parser compatibility (\`@color\` / \`@range\` formatting).
+- Active response of every visual control and loop-safe \`cycleSpeed\` scaling.
+- Zero \`Math.random()\`, zero \`ctx.shadowBlur\`, zero frame-history state, and proper \`ctx.save()\` / \`ctx.restore()\` isolation.
+- Full active composition on Frame 0 (no empty black/white frame), seamless closure at \`time = duration\`, responsive portrait/landscape scaling, and Green Screen compliance when applicable.
+- Commercial Title length (50–70 characters inclusive, ~7–10 English words, zero technical specs like 4K/UHD/60FPS) and SEO Keywords count (exactly 45 unique, visible-content English tags ordered from strongest specific terms to broader commercial concepts).
+- Never claim actual rendering, FPS benchmarks, loop playback, or Motion Studio compatibility testing unless physically verified.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. FINAL DELIVERABLE FORMAT (STRICT)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Deliver ONLY the finished code and metadata below with zero introductory text, commentary, or explanations:
+
+PART 1 — JAVASCRIPT CODE
+One complete, ready-to-paste \`\`\`javascript code block containing precomputed static constants (if needed) and \`function draw(ctx, width, height, time, duration = ...)\`.
+
+PART 2 — COMMERCIAL STOCK METADATA
+Commercial Title:
+[One natural, buyer-focused English title, strictly 50–70 characters, describing visible content only]
+
+SEO Keywords (45 tags):
+[Exactly 45 unique comma-separated English keywords, ordered from the 10 strongest specific buyer search terms to broader commercial concepts]`;
             document.getElementById('prompt-output').value = prompt;
 
             const vertical = getOutputConfig().aspect === '9:16';
@@ -3145,6 +3265,8 @@ PART 2 — COMMERCIAL STOCK METADATA (Commercial Title 50-70 chars + 45 comma-se
             document.getElementById('seo-tags-output').value = shownTags.join(', ');
             { const kc = document.getElementById('seo-tags-count'); if (kc) { kc.innerText = shownTags.length + ' / 45'; kc.style.color = shownTags.length >= 45 ? '#34d399' : '#fbbf24'; } }
         }
+
+        document.getElementById('set-fps').addEventListener('change', () => setTimeout(updateAiPromptAndSeo, 0));
 
         // ==================== NAVIGATION & UI WIRING ====================
         const STACKED_MQ = window.matchMedia('(max-width: 479.98px), (max-width: 1023.98px) and (orientation: portrait)');
